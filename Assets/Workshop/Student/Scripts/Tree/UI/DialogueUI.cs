@@ -20,8 +20,11 @@ public class DialogueUI : MonoBehaviour
     public void Setup(DialogueSequen sequen)
     {
         //1. Set Dialogue Sequen
+        this.InteractNpcSequen = sequen;
+        ShowDialogue(InteractNpcSequen.tree.root);
 
         //Show UI
+        dialoguePanel.SetActive(true);
         gameObject.SetActive(true);
         closeButtonDialogue.SetActive(false);
     }
@@ -29,13 +32,20 @@ public class DialogueUI : MonoBehaviour
     public void ShowDialogue(DialogueNode node)
     {
         // 2. set ให้เป็น โหนดปัจจุบัน
+        InteractNpcSequen.currentNode = node;
 
         // 3. แสดงข้อความของ NPC
+        npcText.text = node.text;
 
         // 4. ล้างปุ่มตัวเลือกเก่า
+        ClearChoices();
 
         // 5. สร้างปุ่มตัวเลือกใหม่ตาม nexts
-   
+        var choices = new List<string>(node.nexts.Keys);
+        for (int i = 0; i < choices.Count; i++)
+        {
+            CreateChoiceButton(choices[i], i);
+        }
     }
 
     private void CreateChoiceButton(string text, int index)
